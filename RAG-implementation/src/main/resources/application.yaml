@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: RAG-Implementation
+  ai:
+    vectorstore:
+      neo4j:
+        initialize-schema: true
+    google:
+      genai:
+        embedding:
+          api-key: "" //your api key
+        project-id: "" // project-id 
+        chat:
+          options:
+            model: "gemini-3.1-flash-lite"
+            temperature: 0.5
+            thinking-level: "HIGH"
+        api-key: "" //your api key

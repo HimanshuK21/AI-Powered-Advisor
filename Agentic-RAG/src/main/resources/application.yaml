@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    password: password
+    username: admin
+    url: jdbc:postgresql://localhost:5432/RAG_DEMO
+  application:
+    name: Agentic-RAG
+  ai:
+    vectorstore:
+      pgvector:
+        table-name: "vector_store"
+        initialize-schema: true
+        schema-validation: false
+        max-document-batch-size: 10000
+        dimensions: 768
+        distance-type: COSINE_DISTANCE
+        index-type: "HNSW"
+    google:
+      genai:
+        chat:
+          options:
+            temperature: 0.5
+            model: "gemini-3.1-flash-lite" 
+            thinking-level: "HIGH"
+        api-key: ""  //your api key
+    openai:
+      api-key: lm-studio  // no key needed for local llm setup but need dummy placeholder
+      embedding:
+        options:
+          dimensions: 768
+          model: text-embedding-nomic-embed-text-v2-moe
+      base-url: http://127.0.0.1:1234
